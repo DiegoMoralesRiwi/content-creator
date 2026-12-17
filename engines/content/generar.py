@@ -12,6 +12,7 @@ import json
 import sys
 from pathlib import Path
 
+sys.dont_write_bytecode = True  # la carpeta de la Skill es de solo lectura: sin __pycache__
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 

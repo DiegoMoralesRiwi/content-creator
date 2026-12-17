@@ -89,10 +89,12 @@ Especificación detallada: `docs/fase2-recursos-requeridos.md`. Los originales s
 ## Fase 6 — Skills
 
 - [ ] Escribir `skills/presentation-studio/SKILL.md` (flujo conversacional, datos a pedir, selección de marca)
-- [ ] Escribir `skills/content-studio/SKILL.md`
-- [ ] Script de build que arme cada Skill autocontenida en `dist/`
-- [ ] Probar ambas Skills de punta a punta en Claude
-- [ ] Probar ambas Skills de punta a punta en ChatGPT
+- [x] Escribir `skills/content-studio/SKILL.md` (0.4.0)
+- [x] Script de build que arme cada Skill autocontenida en `dist/` (copia `engines/content`, `brands` y `knowledge` en content-studio; sin originales ni PDF)
+- [ ] Probar content-studio de punta a punta en Claude
+- [ ] Probar presentation-studio de punta a punta en Claude
+- [ ] Probar content-studio de punta a punta en ChatGPT
+- [ ] Probar presentation-studio de punta a punta en ChatGPT
 
 ## Fase 7 — Automatización y versiones
 

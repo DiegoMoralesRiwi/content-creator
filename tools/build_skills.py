@@ -20,10 +20,30 @@ LIMITE_CLAUDE = 30 * 1024 * 1024
 IGNORAR = {".gitkeep", "__pycache__", ".DS_Store", "chatgpt.json"}
 
 
+# Carpetas del repositorio que se copian dentro de cada Skill: (origen, destino en la Skill).
+EXTRAS = {
+    "content-studio": [
+        ("engines/content", "scripts"),
+        ("brands", "brands"),
+        ("knowledge", "knowledge"),
+    ],
+}
+IGNORAR_EXTRAS = {"originales", "README.md"}
+
+
+def _recorrer(carpeta: Path, ignorar: set):
+    for f in sorted(carpeta.rglob("*")):
+        partes = f.relative_to(carpeta).parts
+        if f.is_file() and not ignorar.intersection(partes) and f.suffix != ".pyc":
+            yield f, Path(*partes)
+
+
 def archivos(skill_dir: Path):
-    for f in sorted(skill_dir.rglob("*")):
-        if f.is_file() and not IGNORAR.intersection(f.relative_to(skill_dir).parts):
-            yield f
+    """(archivo, ruta dentro de la Skill) de la Skill y de sus carpetas extra."""
+    yield from _recorrer(skill_dir, IGNORAR)
+    for origen, destino in EXTRAS.get(skill_dir.name, []):
+        for f, rel in _recorrer(RAIZ / origen, IGNORAR | IGNORAR_EXTRAS):
+            yield f, Path(destino) / rel
 
 
 def manifiestos_chatgpt(nombre: str, meta: dict, autor: dict, version: str):
@@ -77,7 +97,7 @@ def empaquetar(skill_dir: Path) -> list[Path]:
     version = (RAIZ / "VERSION").read_text(encoding="utf-8").strip()
 
     # Claude limita cada Skill a 30 MB sin comprimir (docs de Anthropic)
-    total = sum(f.stat().st_size for f in archivos(skill_dir))
+    total = sum(f.stat().st_size for f, _ in archivos(skill_dir))
     if total > LIMITE_CLAUDE:
         raise SystemExit(f"{nombre}: {total / 1e6:.1f} MB sin comprimir; Claude admite máximo 30 MB")
 
@@ -86,8 +106,8 @@ def empaquetar(skill_dir: Path) -> list[Path]:
     claude = RAIZ / "dist" / "claude" / f"{nombre}.zip"
     claude.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(claude, "w", zipfile.ZIP_DEFLATED) as z:
-        for f in archivos(skill_dir):
-            z.write(f, Path(nombre) / f.relative_to(skill_dir))
+        for f, rel in archivos(skill_dir):
+            z.write(f, Path(nombre) / rel)
     salidas.append(claude)
 
     # ChatGPT
@@ -97,8 +117,8 @@ def empaquetar(skill_dir: Path) -> list[Path]:
     with zipfile.ZipFile(chatgpt, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr(".codex-plugin/plugin.json", json.dumps(codex, indent=2, ensure_ascii=False))
         z.writestr("plugin.json", json.dumps(plugin, indent=2, ensure_ascii=False) + "\n")
-        for f in archivos(skill_dir):
-            z.write(f, Path("skills") / nombre / f.relative_to(skill_dir))
+        for f, rel in archivos(skill_dir):
+            z.write(f, Path("skills") / nombre / rel)
     salidas.append(chatgpt)
 
     for s in salidas:
