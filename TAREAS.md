@@ -76,14 +76,15 @@ Especificación detallada: `docs/fase2-recursos-requeridos.md`. Los originales s
 
 ## Fase 5 — Motor de contenido (Content Studio)
 
-- [ ] Diseñar el formato de entrada para piezas de redes
-- [ ] Generador de posts (PNG/JPG)
-- [ ] Generador de carruseles
-- [ ] Generador de historias y banners
+- [x] Diseñar el formato de entrada para piezas de redes (`engines/content/validacion.py`)
+- [x] Generador de posts (PNG/JPG): plantillas titular, dato, cita y cierre; temas oscuro y claro
+- [x] Generador de carruseles (2 a 10 láminas, con paginación)
+- [x] Generador de historias y banners (LinkedIn de empresa y personal, post horizontal)
 - [ ] Exportación SVG
-- [ ] Validador de reglas de marca para imágenes
-- [ ] Pruebas automatizadas del motor
-- [ ] Plantillas de diseño aprobadas por marca
+- [x] Validador de reglas de marca para imágenes: solo colores de la paleta, contraste WCAG, logo según el fondo y límites de texto
+- [x] Pruebas automatizadas del motor (`tests/test_motor_contenido.py`)
+- [ ] Plantillas de diseño aprobadas por marca (hay versiones propias basadas en los manuales; falta la aprobación de mercadeo)
+- [ ] Soporte de fotografías de fondo (cuando haya banco de imágenes)
 
 ## Fase 6 — Skills
 
