@@ -1,0 +1,74 @@
+{
+  "id": "riwi",
+  "nombre_comercial": "Riwi",
+  "idioma": "es",
+  "sitio_web": "https://riwi.io",
+  "fuente": "RIWI Brand Standards Manual V1.0 (2023-04-10)",
+  "eslogans": [
+    "Be a coder, change your world",
+    "Find your coder, change the world"
+  ],
+  "colores": [
+    {"id": "space-cadet", "nombre": "Space cadet", "hex": "#181E4B", "rgb": [24, 30, 75], "roles": ["primario", "fondo-oscuro", "texto"]},
+    {"id": "slate-blue", "nombre": "Slate blue", "hex": "#6B5CFF", "rgb": [107, 92, 255], "roles": ["secundario", "acento"]},
+    {"id": "clear-white", "nombre": "Clear white", "hex": "#FFFFFF", "rgb": [255, 255, 255], "roles": ["fondo-claro", "texto-invertido"]},
+    {"id": "seasalt", "nombre": "Seasalt", "hex": "#F9FAFC", "rgb": [249, 250, 252], "roles": ["fondo-claro"]},
+    {"id": "mint", "nombre": "Mint", "hex": "#5ACCA4", "rgb": [90, 204, 164], "roles": ["apoyo"]},
+    {"id": "arylide-yellow", "nombre": "Arylide yellow", "hex": "#E6CA52", "rgb": [230, 202, 82], "roles": ["apoyo"]},
+    {"id": "mauve", "nombre": "Mauve", "hex": "#EAA2FC", "rgb": [234, 162, 252], "roles": ["apoyo"], "nota": "El manual dice RGB 234/164/252; el HEX corresponde a 234/162/252"},
+    {"id": "tomato", "nombre": "Tomato", "hex": "#FE654F", "rgb": [254, 101, 79], "roles": ["apoyo"]}
+  ],
+  "tipografia": {
+    "familia": "Ubuntu",
+    "respaldo": "Arial",
+    "licencia": "Ubuntu Font Licence 1.0 (fonts/LICENCIA.txt)",
+    "archivos": {
+      "light": "fonts/Ubuntu-Light.ttf",
+      "regular": "fonts/Ubuntu-Regular.ttf",
+      "medium": "fonts/Ubuntu-Medium.ttf",
+      "bold": "fonts/Ubuntu-Bold.ttf"
+    },
+    "jerarquia": {
+      "h1": {"peso": "bold", "tamano_px": 60},
+      "h2": {"peso": "bold", "tamano_px": 42},
+      "h3": {"peso": "bold", "tamano_px": 35},
+      "subtitulo": {"peso": "medium"},
+      "etiqueta": {"peso": "regular"},
+      "cuerpo-grande": {"peso": "regular", "tamano_px": 18},
+      "cuerpo": {"peso": "regular", "tamano_px": 16},
+      "cuerpo-pequeno": {"peso": "regular", "tamano_px": 14},
+      "micro": {"peso": "regular", "tamano_px": 12}
+    }
+  },
+  "logos": [
+    {"id": "principal-color", "archivo": "logos/logo-principal-color.png", "fondo": "claro", "uso": "Logo principal (lockup horizontal)"},
+    {"id": "negativo", "archivo": "logos/logo-negativo.png", "fondo": "oscuro"},
+    {"id": "monocromo-blanco", "archivo": "logos/logo-monocromo-blanco.png", "fondo": "oscuro"},
+    {"id": "monocromo-azul", "archivo": "logos/logo-monocromo-azul.png", "fondo": "claro"},
+    {"id": "eslogan-empresas-color", "archivo": "logos/logo-eslogan-empresas-color.png", "fondo": "claro", "uso": "Comunicación a empresas: «Find your coder, change the world»"},
+    {"id": "eslogan-empresas-negativo", "archivo": "logos/logo-eslogan-empresas-negativo.png", "fondo": "oscuro", "uso": "Comunicación a empresas: «Find your coder, change the world»"},
+    {"id": "eslogan-coders-color", "archivo": "logos/logo-eslogan-coders-color.png", "fondo": "claro", "uso": "Comunicación a aspirantes: «Be a coder, change your world»"},
+    {"id": "eslogan-coders-negativo", "archivo": "logos/logo-eslogan-coders-negativo.png", "fondo": "oscuro", "uso": "Comunicación a aspirantes: «Be a coder, change your world»"},
+    {"id": "cobranding-alcaldia-color", "archivo": "logos/logo-cobranding-alcaldia-color.png", "fondo": "claro", "uso": "Solo en piezas con la Alcaldía de Barranquilla"},
+    {"id": "cobranding-alcaldia-negativo", "archivo": "logos/logo-cobranding-alcaldia-negativo.png", "fondo": "oscuro", "uso": "Solo en piezas con la Alcaldía de Barranquilla"}
+  ],
+  "reglas": {
+    "area_proteccion": "Alrededor del logo, como mínimo la altura de mayúscula 'X' del logotipo; para el símbolo, la mitad de su ancho",
+    "prohibiciones": [
+      "Alterar el espaciado entre elementos",
+      "Aplicar efectos",
+      "Alterar la escala de los elementos",
+      "Rotar",
+      "Usar con trazos o contornos",
+      "Alterar las proporciones"
+    ],
+    "otras": [
+      "El lockup horizontal es el logo principal; usarlo siempre que el espacio lo permita",
+      "Ubuntu Bold para títulos, Ubuntu Medium para subtítulos y Ubuntu Regular para texto, etiquetas y notas"
+    ]
+  },
+  "pendientes": [
+    "El manual prohíbe usar el logo sobre fondos que no sean blancos, pero se entregaron versiones negativas: confirmar si la regla sigue vigente",
+    "Falta el símbolo (isotipo) solo y los logos en SVG"
+  ]
+}

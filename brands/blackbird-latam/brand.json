@@ -1,0 +1,59 @@
+{
+  "id": "blackbird-latam",
+  "nombre_comercial": "Blackbird Labs powered by Riwi",
+  "idioma": "es",
+  "sitio_web": "https://bblabs.io",
+  "fuente": "Brandbook Blackbird Labs powered by Riwi 2026",
+  "eslogans": [
+    "Talento entrenado. Ejecución sin fricción."
+  ],
+  "colores": [
+    {"id": "negro", "nombre": "Black", "hex": "#000000", "rgb": [0, 0, 0], "roles": ["primario", "fondo-oscuro", "texto"], "nota": "El manual rotula este color como #B2EA36 por error"},
+    {"id": "neon-lime", "nombre": "Neon Lime", "hex": "#B2EA36", "rgb": [178, 234, 54], "roles": ["acento"]},
+    {"id": "mint-frost", "nombre": "Mint Frost", "hex": "#C7FFDF", "rgb": [199, 255, 223], "roles": ["acento"]},
+    {"id": "grey", "nombre": "Grey", "hex": "#E6E6E6", "rgb": [230, 230, 230], "roles": ["fondo-claro"]},
+    {"id": "white", "nombre": "White", "hex": "#FFFFFF", "rgb": [255, 255, 255], "roles": ["fondo-claro", "texto-invertido"]},
+    {"id": "red", "nombre": "Red", "hex": "#F2545B", "rgb": [242, 84, 91], "roles": ["apoyo"]},
+    {"id": "powder-purple", "nombre": "Powder Purple", "hex": "#B9C9E9", "rgb": [185, 201, 233], "roles": ["apoyo"]},
+    {"id": "arctic-blue", "nombre": "Arctic Blue", "hex": "#91BFE5", "rgb": [145, 191, 229], "roles": ["apoyo"]}
+  ],
+  "tipografia": {
+    "familia": "Montserrat",
+    "respaldo": "Arial",
+    "licencia": "SIL Open Font License 1.1 (fonts/LICENCIA.txt)",
+    "archivos": {
+      "regular": "fonts/Montserrat-Regular.ttf",
+      "medium": "fonts/Montserrat-Medium.ttf",
+      "bold": "fonts/Montserrat-Bold.ttf"
+    },
+    "jerarquia": {
+      "titulo": {"peso": "bold"},
+      "subtitulo": {"peso": "medium"},
+      "cuerpo": {"peso": "medium"}
+    }
+  },
+  "logos": [
+    {"id": "principal-negro", "archivo": "logos/logo-principal-negro.png", "fondo": "claro", "uso": "Logo principal con endorsement «powered by Riwi»"},
+    {"id": "negativo", "archivo": "logos/logo-negativo.png", "fondo": "oscuro"},
+    {"id": "isotipo-negro", "archivo": "logos/isotipo-negro.png", "fondo": "claro", "uso": "Símbolo del ave; también sobre Neon Lime o Mint Frost"},
+    {"id": "isotipo-blanco", "archivo": "logos/isotipo-blanco.png", "fondo": "oscuro", "uso": "Símbolo del ave"},
+    {"id": "icono-endorsement-fondo-blanco", "archivo": "logos/icono-endorsement-fondo-blanco.png", "fondo": "incluido", "uso": "Avatar de redes"},
+    {"id": "icono-endorsement-fondo-negro", "archivo": "logos/icono-endorsement-fondo-negro.png", "fondo": "incluido", "uso": "Avatar de redes"}
+  ],
+  "reglas": {
+    "area_proteccion": "Mantener alrededor del logo un margen libre de otros elementos, textos o bordes (el manual no da la medida exacta)",
+    "prohibiciones": [
+      "Usar «powered by Riwi» como firma independiente en materiales B2B",
+      "Dar al endorsement «powered by Riwi» más peso visual que al nombre Blackbird Labs"
+    ],
+    "otras": [
+      "Estilo visual: fondos negros con retícula sutil y destellos difusos en verde (Neon Lime / Mint Frost)",
+      "Montserrat Bold para títulos y Montserrat Medium para texto",
+      "Tono seguro, directo y orientado a la estrategia"
+    ]
+  },
+  "pendientes": [
+    "Logos en SVG y PNG de al menos 2000 px (los actuales miden 2250 px el principal y 400 px el ícono)",
+    "Confirmar el valor del negro de la paleta (#000000)"
+  ]
+}

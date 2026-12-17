@@ -44,19 +44,24 @@ Especificación detallada: `docs/fase2-recursos-requeridos.md`. Los originales s
 
 - [x] Definir la lista de recursos requeridos con formatos y tamaños
 
-- [ ] Riwi: recopilar y organizar recursos en `brands/riwi/`
-- [ ] Blackbird LATAM: recopilar y organizar recursos en `brands/blackbird-latam/`
-- [ ] Blackbird USA: recopilar y organizar recursos en `brands/blackbird-usa/`
-- [ ] Definir un esquema `brand.json` (colores, tipografías, logos, reglas) y validarlo (jsonschema en pruebas; validador propio en las Skills)
-- [ ] Crear `brand.json` de cada marca
-- [ ] Confirmar licencias de uso de las tipografías
+- [x] Riwi: recopilar y organizar recursos en `brands/riwi/` (logos PNG, Ubuntu; faltan SVG, isotipo, plantillas y piezas de redes)
+- [x] Blackbird LATAM: recopilar y organizar recursos en `brands/blackbird-latam/` (mismo material que USA; faltan SVG, PNG ≥ 2000 px, plantillas y piezas de redes)
+- [x] Blackbird USA: recopilar y organizar recursos en `brands/blackbird-usa/` (igual a LATAM, cambia el idioma)
+- [x] Script `tools/preparar_recursos.py`: normaliza nombres, recorta y recorta el isotipo de Blackbird
+- [ ] Pedir lo que falta: SVG, isotipo de Riwi, plantillas PPTX/DOCX, piezas aprobadas de redes, datos de contacto, eslogan en inglés
+- [x] Definir un esquema `brand.json` (`brands/brand.schema.json`) y validarlo en pruebas (`tests/test_marcas.py`)
+- [ ] Validador propio en Python puro para usar dentro de las Skills
+- [x] Crear `brand.json` de cada marca
+- [x] Confirmar licencias de uso de las tipografías (Ubuntu: UFL 1.0; Montserrat: OFL 1.1)
+- [ ] Aclarar con mercadeo: negro de la paleta Blackbird y regla de fondos del logo Riwi
 
 ## Fase 3 — Conocimiento corporativo
 
 - [ ] Información corporativa de cada empresa (`knowledge/company-information/`)
 - [ ] Catálogo de servicios de cada empresa (`knowledge/services/`)
 - [ ] Reglas comerciales: precios, cotizaciones, condiciones (`knowledge/commercial-rules/`)
-- [ ] Tono de voz e idiomas de cada marca (`knowledge/tone-of-voice/`)
+- [x] Tono de voz e idiomas de cada marca (`knowledge/tone-of-voice/`), a partir de los manuales
+- [x] Sitios web y redes oficiales (`knowledge/company-information/`)
 - [ ] Cifras oficiales y casos de éxito aprobados
 
 ## Fase 4 — Motor de presentaciones (Presentation Studio)

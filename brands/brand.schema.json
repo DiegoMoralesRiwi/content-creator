@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "brand.schema.json",
+  "title": "Identidad de marca de Brand Studio",
+  "description": "brands/<marca>/brand.json. Las rutas de archivos son relativas a la carpeta de la marca.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "nombre_comercial", "idioma", "sitio_web", "colores", "tipografia", "logos", "reglas"],
+  "properties": {
+    "id": {"type": "string", "enum": ["riwi", "blackbird-latam", "blackbird-usa"]},
+    "nombre_comercial": {"type": "string", "minLength": 1},
+    "idioma": {"type": "string", "enum": ["es", "en"]},
+    "sitio_web": {"type": "string", "pattern": "^https://"},
+    "eslogans": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "fuente": {"type": "string", "description": "Manual o documento de donde salen los datos"},
+    "colores": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "nombre", "hex", "rgb", "roles"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+          "nombre": {"type": "string"},
+          "hex": {"type": "string", "pattern": "^#[0-9A-F]{6}$"},
+          "rgb": {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 255}, "minItems": 3, "maxItems": 3},
+          "roles": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {"enum": ["primario", "secundario", "acento", "fondo-claro", "fondo-oscuro", "texto", "texto-invertido", "apoyo"]}
+          },
+          "nota": {"type": "string"}
+        }
+      }
+    },
+    "tipografia": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["familia", "respaldo", "archivos", "jerarquia"],
+      "properties": {
+        "familia": {"type": "string"},
+        "respaldo": {"type": "string", "description": "Fuente del sistema para PPTX/DOCX sin la familia instalada"},
+        "licencia": {"type": "string"},
+        "archivos": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {"enum": ["light", "regular", "medium", "semibold", "bold"]},
+          "additionalProperties": {"type": "string", "pattern": "^fonts/.+\\.(ttf|otf)$"}
+        },
+        "jerarquia": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["peso"],
+            "properties": {
+              "peso": {"enum": ["light", "regular", "medium", "semibold", "bold"]},
+              "tamano_px": {"type": "integer", "minimum": 6}
+            }
+          }
+        }
+      }
+    },
+    "logos": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "archivo", "fondo"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+          "archivo": {"type": "string", "pattern": "^logos/.+\\.(png|svg)$"},
+          "fondo": {"enum": ["claro", "oscuro", "incluido"], "description": "Fondo sobre el que se usa; 'incluido' si la imagen trae su propio fondo"},
+          "uso": {"type": "string"}
+        }
+      }
+    },
+    "reglas": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "area_proteccion": {"type": "string"},
+        "prohibiciones": {"type": "array", "items": {"type": "string"}},
+        "otras": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "pendientes": {"type": "array", "items": {"type": "string"}, "description": "Dudas abiertas con la marca"}
+  }
+}
