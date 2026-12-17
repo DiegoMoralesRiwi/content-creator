@@ -20,6 +20,7 @@ Investigado el 2026-11-25. Verificar en la documentación oficial antes de depen
 Fuente: [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) y [Provisionar y administrar Skills para la organización](https://support.claude.com/zh-TW/articles/13119606).
 
 - Subida: **Customize → Skills → + → Create skill → Upload a skill** (zip con la carpeta de la Skill).
+- Archivo: `dist/claude/<skill>.skill`. Es un zip con la carpeta `<skill>/` y `SKILL.md` primero, el mismo formato que Claude entrega al descargar una Skill. Desde la 0.4.0 el build genera `.skill` en vez de `.zip` para Claude, porque la subida no aceptó el `.zip`.
 - Las Skills subidas son privadas hasta que se comparten. Se pueden compartir con personas concretas y, en Enterprise, con grupos.
 - Un propietario (owner) debe tener activados los interruptores de uso compartido de Skills (Skill sharing, Share with organization o Share with groups) para que aparezca el botón **Share**.
 - **Opción recomendada:** los propietarios de Team y Enterprise pueden **provisionar** una Skill para toda la organización. Aparece en la lista de cada usuario con un indicador de equipo y cada uno puede activarla o desactivarla.

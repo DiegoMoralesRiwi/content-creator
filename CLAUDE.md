@@ -47,7 +47,7 @@ Cada Skill se entrega en dos zips distintos, porque las plataformas usan formato
 
 | Plataforma | Archivo | Estructura del zip |
 |---|---|---|
-| Claude | `dist/claude/<skill>.zip` | `<skill>/SKILL.md`, scripts y recursos |
+| Claude | `dist/claude/<skill>.skill` (zip con extensión `.skill`, igual al que descarga Claude) | `<skill>/SKILL.md` (primero), scripts y recursos |
 | ChatGPT | `dist/chatgpt/<skill>.zip` | `plugin.json`, `.codex-plugin/plugin.json`, `skills/<skill>/SKILL.md`, scripts y recursos |
 
 - Generar ambos con `.venv/Scripts/python tools/build_skills.py [skill]`. Nunca entregar uno solo.

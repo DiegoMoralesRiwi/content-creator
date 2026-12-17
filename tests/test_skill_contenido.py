@@ -11,7 +11,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 def test_zip_autocontenido_y_funcional(tmp_path):
     subprocess.run([sys.executable, RAIZ / "tools" / "build_skills.py", "content-studio"], check=True,
                    capture_output=True)
-    zip_claude = RAIZ / "dist" / "claude" / "content-studio.zip"
+    zip_claude = RAIZ / "dist" / "claude" / "content-studio.skill"
     with zipfile.ZipFile(zip_claude) as z:
         nombres = z.namelist()
         z.extractall(tmp_path)

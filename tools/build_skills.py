@@ -1,6 +1,7 @@
 """Empaqueta cada Skill de skills/ en dos formatos:
 
-  dist/claude/<skill>.zip   -> <skill>/SKILL.md ...            (subir como Skill en Claude)
+  dist/claude/<skill>.skill -> <skill>/SKILL.md ...            (subir como Skill en Claude; es un zip
+                               con extensión .skill, el mismo formato que Claude descarga)
   dist/chatgpt/<skill>.zip  -> plugin.json, .codex-plugin/plugin.json,
                                skills/<skill>/SKILL.md ...     (subir como complemento en ChatGPT)
 
@@ -103,10 +104,11 @@ def empaquetar(skill_dir: Path) -> list[Path]:
 
     salidas = []
     # Claude
-    claude = RAIZ / "dist" / "claude" / f"{nombre}.zip"
+    claude = RAIZ / "dist" / "claude" / f"{nombre}.skill"
     claude.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(claude, "w", zipfile.ZIP_DEFLATED) as z:
-        for f, rel in archivos(skill_dir):
+        # SKILL.md primero, como en los .skill que descarga Claude
+        for f, rel in sorted(archivos(skill_dir), key=lambda a: a[1] != Path("SKILL.md")):
             z.write(f, Path(nombre) / rel)
     salidas.append(claude)
 

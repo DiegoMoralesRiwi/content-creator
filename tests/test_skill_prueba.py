@@ -36,7 +36,7 @@ def test_recursos(tmp_path):
 
 def test_build_dos_formatos():
     correr(RAIZ / "tools" / "build_skills.py", "brand-studio-test")
-    with zipfile.ZipFile(RAIZ / "dist" / "claude" / "brand-studio-test.zip") as z:
+    with zipfile.ZipFile(RAIZ / "dist" / "claude" / "brand-studio-test.skill") as z:
         nombres = z.namelist()
         assert "brand-studio-test/SKILL.md" in nombres
         assert "brand-studio-test/fonts/Vera.ttf" in nombres
