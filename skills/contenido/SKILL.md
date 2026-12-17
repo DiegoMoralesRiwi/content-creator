@@ -26,6 +26,8 @@ Asegúrate de tener estos datos. Pregunta solo lo que falte, en un solo mensaje 
   | `post-horizontal` | 1200×627 | LinkedIn, Facebook |
   | `banner-linkedin-empresa` | 1128×191 | Portada de la página de empresa |
   | `banner-linkedin-personal` | 1584×396 | Portada de un perfil personal |
+  | `flyer-carta` | Carta (8,5×11 in) a 300 ppp | Volante para imprimir o enviar (América) |
+  | `flyer-a4` | A4 (210×297 mm) a 300 ppp | Volante para imprimir o enviar |
 
 - **Mensaje y objetivo**: qué se comunica y a quién. Si el usuario ya trae el texto, úsalo.
 - **Tema** (opcional): `oscuro` (por defecto) o `claro`.
@@ -51,11 +53,12 @@ Plantillas y campos (los obligatorios van en **negrita**):
 | `dato` | **cifra**, **titulo**, etiqueta, texto | Una cifra o hito destacado |
 | `cita` | **texto**, etiqueta, autor | Frase, testimonio aprobado o promesa |
 | `cierre` | **titulo**, texto, cta | Última lámina; agrega el sitio web de la marca |
+| `flyer` | **titulo**, etiqueta, texto, puntos, cta, contacto | Solo en flyers. `puntos` es una lista de 1 a 6 textos cortos (máx. 80 caracteres). `contacto` (máx. 80) es un correo o teléfono **que dé el usuario**. El sitio web se agrega solo |
 
-- **Límites de caracteres:** etiqueta 32, título 90, texto 240, cifra 12, autor 60, CTA 40. En los banners solo se usa `titular`, con `titulo` (máximo 60) y `etiqueta`.
+- **Límites de caracteres:** etiqueta 32, título 90, texto 240 (400 en flyers), cifra 12, autor 60, CTA 40. En los banners solo se usa `titular`, con `titulo` (máximo 60) y `etiqueta`. Los flyers usan `flyer` o `titular`.
 - **Número de láminas:** un `carrusel` lleva de 2 a 10. Los demás formatos llevan exactamente una.
 - **Estructura del carrusel:** portada con `titular`, desarrollo con `dato` o `cita` y final con `cierre`.
-- **Otros campos del pedido:** `tema` (`oscuro` o `claro`), `salida` (`png` o `jpg`) y `nombre`, en minúsculas con guiones, que es la base del nombre de archivo.
+- **Otros campos del pedido:** `tema` (`oscuro` o `claro`), `salida` (`png` o `jpg`; en flyers también `pdf`, recomendado para imprimir) y `nombre`, en minúsculas con guiones, que es la base del nombre de archivo.
 
 ## 4. Generar
 

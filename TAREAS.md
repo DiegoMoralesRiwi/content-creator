@@ -96,7 +96,7 @@ Decisión 2026-12-17: **solo ChatGPT** (se deja Claude) y **un complemento por m
 - [x] Complementos `riwi-contenido` y `blackbird-contenido` (0.5.0), cada uno solo con sus recursos
 - [ ] Probar `riwi-contenido` y `blackbird-contenido` en ChatGPT (chat y modo agente)
 - [ ] Desinstalar el complemento anterior `content-studio` en ChatGPT
-- [ ] Agregar formato flyer al motor de contenido
+- [x] Agregar formato flyer al motor de contenido (Carta y A4 a 300 ppp, PNG/JPG/PDF, con lista de puntos) — 0.6.0
 - [ ] Complementos `riwi-presentaciones` y `blackbird-presentaciones` (flujo conversacional, datos a pedir)
 - [ ] Probar los complementos de presentaciones en ChatGPT
 

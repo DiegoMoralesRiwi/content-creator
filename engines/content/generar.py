@@ -18,7 +18,7 @@ sys.path.insert(0, str(AQUI))
 
 import marca as marcas  # noqa: E402
 from render import lamina  # noqa: E402
-from validacion import validar  # noqa: E402
+from validacion import FLYERS, PPP_FLYER, validar  # noqa: E402
 
 SALIDAS = (Path("/mnt/data"), Path("/mnt/user-data/outputs"))
 
@@ -51,16 +51,19 @@ def generar(pedido: dict, salida: Path, raiz_marcas: Path) -> list:
     extension = pedido.get("salida", "png")
     base = pedido.get("nombre") or f"{pedido['marca']}-{pedido['formato']}"
     laminas = pedido["laminas"]
+    dpi = (PPP_FLYER, PPP_FLYER) if pedido["formato"] in FLYERS else (72, 72)
     salida.mkdir(parents=True, exist_ok=True)
     archivos = []
     for i, datos in enumerate(laminas, 1):
         im = lamina(m, pedido["formato"], tema, datos, i, len(laminas))
         nombre = f"{base}-{i:02d}.{extension}" if len(laminas) > 1 else f"{base}.{extension}"
         ruta = salida / nombre
-        if extension == "jpg":
-            im.save(ruta, quality=92, optimize=True)
+        if extension == "pdf":
+            im.save(ruta, "PDF", resolution=PPP_FLYER)
+        elif extension == "jpg":
+            im.save(ruta, quality=92, optimize=True, dpi=dpi)
         else:
-            im.save(ruta, optimize=True)
+            im.save(ruta, optimize=True, dpi=dpi)
         archivos.append(str(ruta))
     return archivos
 

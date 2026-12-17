@@ -33,8 +33,8 @@ py engines/content/generar.py --entrada engines/content/ejemplos/riwi-historia.j
 }
 ```
 
-- **Formatos:** `post-cuadrado` 1080×1080 · `post-vertical` 1080×1350 · `carrusel` 1080×1350, de 2 a 10 láminas · `historia` 1080×1920, con zonas seguras arriba y abajo · `post-horizontal` 1200×627 · `banner-linkedin-empresa` 1128×191 · `banner-linkedin-personal` 1584×396.
-- **Plantillas:** `titular`, `dato`, `cita` y `cierre`. `cierre` agrega el sitio web de la marca. Los banners solo admiten `titular`, con `titulo` y `etiqueta`.
+- **Formatos:** `post-cuadrado` 1080×1080 · `post-vertical` 1080×1350 · `carrusel` 1080×1350, de 2 a 10 láminas · `historia` 1080×1920, con zonas seguras arriba y abajo · `post-horizontal` 1200×627 · `banner-linkedin-empresa` 1128×191 · `banner-linkedin-personal` 1584×396 · `flyer-carta` 2550×3300 y `flyer-a4` 2480×3508, a 300 ppp, también en PDF (`"salida": "pdf"`).
+- **Plantillas:** `titular`, `dato`, `cita`, `cierre` y `flyer` (solo en flyers: título, texto, lista de `puntos`, CTA y `contacto`; el sitio web va al pie). `cierre` agrega el sitio web de la marca. Los banners solo admiten `titular`, con `titulo` y `etiqueta`.
 - **Resaltado:** el texto entre `*asteriscos*` toma el acento de la marca. En Riwi es una caja Slate blue, como en el logo con eslogan. En Blackbird es texto Neon Lime sobre oscuro y caja sobre claro.
 - **Límites de caracteres:** etiqueta 32, título 90, texto 240, cifra 12, autor 60, CTA 40. En banners, el título admite 60.
 - **Datos:** las cifras deben salir de `knowledge/`; el motor no las inventa ni las verifica.

@@ -33,7 +33,10 @@ def test_ejemplos_validos_y_generan(ruta, tmp_path):
     archivos = generar.generar(datos, tmp_path, BRANDS)
     assert len(archivos) == len(datos["laminas"])
     for archivo in archivos:
-        assert Image.open(archivo).size == FORMATOS[datos["formato"]]
+        if archivo.endswith(".pdf"):
+            assert Path(archivo).read_bytes().startswith(b"%PDF")
+        else:
+            assert Image.open(archivo).size == FORMATOS[datos["formato"]]
 
 
 @pytest.mark.parametrize("marca", ["riwi", "blackbird-latam", "blackbird-usa"])
@@ -41,6 +44,10 @@ def test_ejemplos_validos_y_generan(ruta, tmp_path):
 @pytest.mark.parametrize("formato", list(FORMATOS))
 def test_todas_las_combinaciones(marca, tema, formato, tmp_path):
     laminas = [{"plantilla": "titular", "etiqueta": "Etiqueta", "titulo": "Un titular *destacado* de prueba"}]
+    if formato.startswith("flyer"):
+        laminas = [{"plantilla": "flyer", "etiqueta": "Etiqueta", "titulo": "Un titular *destacado*",
+                    "texto": "Texto de apoyo", "puntos": ["Uno *dos*", "Tres"], "cta": "Contacto",
+                    "contacto": "correo@ejemplo.com"}]
     if formato == "carrusel":
         laminas += [{"plantilla": "dato", "cifra": "100%", "titulo": "Texto"},
                     {"plantilla": "cita", "texto": "Una cita", "autor": "Autor"},
@@ -84,6 +91,13 @@ def test_texto_largo_se_ajusta_sin_salirse(tmp_path):
     ({"laminas": [{"plantilla": "titular", "titulo": "a"}] * 2}, "exactamente una"),
     ({"formato": "banner-linkedin-empresa", "laminas": [{"plantilla": "dato", "cifra": "1", "titulo": "a"}]},
      "solo admiten"),
+    ({"salida": "pdf"}, "solo está disponible para flyers"),
+    ({"laminas": [{"plantilla": "flyer", "titulo": "a"}]}, "solo se usa con los formatos flyer"),
+    ({"formato": "flyer-a4", "laminas": [{"plantilla": "cita", "texto": "a"}]}, "admiten las plantillas"),
+    ({"formato": "flyer-a4", "laminas": [{"plantilla": "flyer", "titulo": "a", "puntos": ["x"] * 7}]},
+     "lista de 1 a 6"),
+    ({"formato": "flyer-a4", "laminas": [{"plantilla": "flyer", "titulo": "a", "puntos": ["x" * 81]}]},
+     "el máximo es 80"),
 ])
 def test_validacion_rechaza(cambio, mensaje):
     errores = validar(pedido(**cambio))
@@ -96,3 +110,14 @@ def test_cli_devuelve_errores(tmp_path, capsys, monkeypatch):
     monkeypatch.setattr(sys, "argv", ["generar.py", "--entrada", str(entrada), "--salida", str(tmp_path)])
     assert generar.main() == 1
     assert json.loads(capsys.readouterr().out)["ok"] is False
+
+
+def test_flyer_pdf_y_resolucion(tmp_path):
+    datos = {"marca": "riwi", "formato": "flyer-carta", "salida": "pdf",
+             "laminas": [{"plantilla": "flyer", "titulo": "Hola", "puntos": ["a", "b"]}]}
+    assert validar(datos) == []
+    (pdf,) = generar.generar(datos, tmp_path, BRANDS)
+    assert Path(pdf).read_bytes().startswith(b"%PDF")
+    datos["salida"] = "png"
+    (png,) = generar.generar(datos, tmp_path, BRANDS)
+    assert round(Image.open(png).info["dpi"][0]) == 300

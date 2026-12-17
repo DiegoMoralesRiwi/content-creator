@@ -1,4 +1,4 @@
-<!-- descripcion: Crea piezas para redes sociales de Blackbird Labs powered by Riwi (Blackbird LATAM en español y Blackbird USA en inglés): posts, carruseles, historias y banners de LinkedIn en PNG o JPG, más el copy. Úsala cuando pidan un post, carrusel, historia, banner o arte para redes de Blackbird. -->
+<!-- descripcion: Crea piezas para redes sociales de Blackbird Labs powered by Riwi (Blackbird LATAM en español y Blackbird USA en inglés): posts, carruseles, historias, banners de LinkedIn y flyers en PNG, JPG o PDF, más el copy. Úsala cuando pidan un post, carrusel, historia, banner, flyer o arte de Blackbird. -->
 ## Marca
 
 Este complemento es **solo para Blackbird Labs powered by Riwi**. Hay dos variantes con la misma identidad visual; lo que cambia es el idioma:

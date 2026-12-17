@@ -6,7 +6,7 @@ Formato de entrada (JSON):
   "marca": "riwi" | "blackbird-latam" | "blackbird-usa",
   "formato": ver FORMATOS,
   "tema": "oscuro" | "claro",            (opcional, por defecto "oscuro")
-  "salida": "png" | "jpg",               (opcional, por defecto "png")
+  "salida": "png" | "jpg" | "pdf",       (opcional, por defecto "png"; "pdf" solo en flyers)
   "nombre": "texto-sin-espacios",        (opcional, base del nombre de archivo)
   "laminas": [ { "plantilla": ver PLANTILLAS, ...campos de texto } ]
 }
@@ -23,8 +23,13 @@ FORMATOS = {
     "post-horizontal": (1200, 627),
     "banner-linkedin-empresa": (1128, 191),
     "banner-linkedin-personal": (1584, 396),
+    # Flyers para imprimir o compartir, a 300 ppp.
+    "flyer-carta": (2550, 3300),
+    "flyer-a4": (2480, 3508),
 }
 BANNERS = {"banner-linkedin-empresa", "banner-linkedin-personal"}
+FLYERS = {"flyer-carta", "flyer-a4"}
+PPP_FLYER = 300
 
 # Campos obligatorios y permitidos por plantilla.
 PLANTILLAS = {
@@ -32,9 +37,14 @@ PLANTILLAS = {
     "dato": ({"cifra", "titulo"}, {"etiqueta", "cifra", "titulo", "texto"}),
     "cita": ({"texto"}, {"etiqueta", "texto", "autor"}),
     "cierre": ({"titulo"}, {"titulo", "texto", "cta"}),
+    "flyer": ({"titulo"}, {"etiqueta", "titulo", "texto", "puntos", "cta", "contacto"}),
 }
+PLANTILLAS_FLYER = {"flyer", "titular"}
 
-LIMITES = {"etiqueta": 32, "titulo": 90, "texto": 240, "cifra": 12, "autor": 60, "cta": 40}
+LIMITES = {"etiqueta": 32, "titulo": 90, "texto": 240, "cifra": 12, "autor": 60, "cta": 40,
+           "contacto": 80, "punto": 80}
+LIMITES_FLYER = dict(LIMITES, texto=400)
+PUNTOS_MAX = 6
 LIMITES_BANNER = {"titulo": 60, "etiqueta": 32}
 
 CARRUSEL_MIN, CARRUSEL_MAX = 2, 10
@@ -57,8 +67,10 @@ def validar(pedido) -> list:
         errores.append(f"«formato» debe ser uno de: {', '.join(FORMATOS)}.")
     if pedido.get("tema", "oscuro") not in ("oscuro", "claro"):
         errores.append("«tema» debe ser «oscuro» o «claro».")
-    if pedido.get("salida", "png") not in ("png", "jpg"):
-        errores.append("«salida» debe ser «png» o «jpg».")
+    if pedido.get("salida", "png") not in ("png", "jpg", "pdf"):
+        errores.append("«salida» debe ser «png», «jpg» o «pdf».")
+    elif pedido.get("salida") == "pdf" and formato not in FLYERS:
+        errores.append("La salida «pdf» solo está disponible para flyers.")
     nombre = pedido.get("nombre")
     if nombre is not None and not (isinstance(nombre, str) and re.fullmatch(r"[a-z0-9][a-z0-9-]{0,60}", nombre)):
         errores.append("«nombre» solo admite minúsculas, números y guiones (máx. 60).")
@@ -89,15 +101,22 @@ def _validar_lamina(lamina, formato) -> list:
         if plantilla != "titular":
             errores.append("los banners solo admiten la plantilla «titular».")
         permitidos = set(LIMITES_BANNER)
+    elif formato in FLYERS and plantilla not in PLANTILLAS_FLYER:
+        errores.append("los flyers admiten las plantillas «flyer» o «titular».")
+    elif formato not in FLYERS and plantilla == "flyer":
+        errores.append("la plantilla «flyer» solo se usa con los formatos flyer-carta y flyer-a4.")
     campos = set(lamina) - {"plantilla"}
     if campos - permitidos:
         errores.append(f"campos no admitidos en «{plantilla}»{' (banner)' if formato in BANNERS else ''}: "
                        f"{', '.join(sorted(campos - permitidos))}.")
     for campo in sorted(obligatorios - campos):
         errores.append(f"falta «{campo}».")
-    limites = LIMITES_BANNER if formato in BANNERS else LIMITES
+    limites = LIMITES_BANNER if formato in BANNERS else LIMITES_FLYER if formato in FLYERS else LIMITES
     for campo in sorted(campos & permitidos):
         valor = lamina[campo]
+        if campo == "puntos":
+            errores += _validar_puntos(valor)
+            continue
         if not isinstance(valor, str) or not valor.strip():
             errores.append(f"«{campo}» debe ser un texto no vacío.")
             continue
@@ -106,4 +125,16 @@ def _validar_lamina(lamina, formato) -> list:
             errores.append(f"«{campo}» tiene {largo} caracteres; el máximo es {limites[campo]}.")
         if valor.count("*") % 2:
             errores.append(f"«{campo}» tiene un asterisco sin cerrar.")
+    return errores
+
+
+def _validar_puntos(puntos) -> list:
+    if not isinstance(puntos, list) or not 1 <= len(puntos) <= PUNTOS_MAX:
+        return [f"«puntos» debe ser una lista de 1 a {PUNTOS_MAX} textos."]
+    errores = []
+    for i, punto in enumerate(puntos, 1):
+        if not isinstance(punto, str) or not punto.strip():
+            errores.append(f"el punto {i} debe ser un texto no vacío.")
+        elif len(punto.replace("*", "")) > LIMITES["punto"]:
+            errores.append(f"el punto {i} tiene {len(punto)} caracteres; el máximo es {LIMITES['punto']}.")
     return errores

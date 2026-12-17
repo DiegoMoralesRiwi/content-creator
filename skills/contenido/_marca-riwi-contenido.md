@@ -1,4 +1,4 @@
-<!-- descripcion: Crea piezas para redes sociales de Riwi con su identidad oficial: posts de Instagram, LinkedIn y Facebook, carruseles, historias y banners de LinkedIn, en PNG o JPG, más el copy de la publicación. Úsala cuando pidan un post, carrusel, historia, banner o arte para redes de Riwi. -->
+<!-- descripcion: Crea piezas para redes sociales de Riwi con su identidad oficial: posts de Instagram, LinkedIn y Facebook, carruseles, historias, banners de LinkedIn y flyers, en PNG, JPG o PDF, más el copy de la publicación. Úsala cuando pidan un post, carrusel, historia, banner, flyer o arte de Riwi. -->
 ## Marca
 
 Este complemento es **solo para Riwi**. En el pedido usa siempre `"marca": "riwi"`.

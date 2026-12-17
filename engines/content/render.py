@@ -4,7 +4,7 @@ import re
 from PIL import Image, ImageDraw, ImageFilter
 
 from estilos import contraste, estilo
-from validacion import BANNERS, FORMATOS
+from validacion import BANNERS, FLYERS, FORMATOS
 
 
 # ---------------------------------------------------------------- texto
@@ -218,6 +218,14 @@ def _vertical(lz, formato, datos, numero, total):
         marca_pag = f"{numero:02d} / {total:02d}" + ("  →" if numero < total else "")
         lz.d.text((W - m, abajo - h_logo / 2), marca_pag, font=f, fill=tinta, anchor="rm")
 
+    # Flyer: contacto y sitio web abajo a la derecha, alineados con el logo.
+    if formato in FLYERS:
+        f = lz.marca.fuente(pesos["etiqueta"], round(base * 0.026))
+        sitio = lz.marca.datos["sitio_web"].removeprefix("https://")
+        lz.d.text((W - m, abajo), sitio, font=f, fill=tinta, anchor="rd")
+        if datos.get("contacto"):
+            lz.d.text((W - m, abajo - base * 0.04), datos["contacto"], font=f, fill=tinta, anchor="rd")
+
     # Etiqueta arriba a la izquierda.
     y = arriba
     if datos.get("etiqueta"):
@@ -269,12 +277,20 @@ def _bloques(lz, datos, ancho, alto_disp, base):
         bloques.append((f.getbbox(datos["cifra"])[3] + sep, lambda x, y: lz.d.text((x - tam * 0.03, y), datos["cifra"], font=f,
                                                            fill=color_cifra)))
         bloques.append(texto_bloque("titulo", p["titulo"], base * 0.06, base * 0.035, 1.15, alto_disp * 0.3, tinta))
+    elif plantilla == "flyer":
+        cuerpo = bool(datos.get("texto")) + bool(datos.get("puntos"))
+        alto_titulo = alto_disp * (0.75, 0.45, 0.32)[cuerpo]
+        bloques.append(texto_bloque("titulo", p["titulo"], base * 0.1, base * 0.045, 1.12, alto_titulo, tinta))
     else:  # titular, cierre
         alto_titulo = alto_disp * (0.6 if datos.get("texto") else 0.8)
         bloques.append(texto_bloque("titulo", p["titulo"], base * 0.1, base * 0.045, 1.12, alto_titulo, tinta))
 
     if datos.get("texto"):
-        bloques.append(texto_bloque("texto", p["texto"], base * 0.036, base * 0.026, 1.4, alto_disp * 0.3, tinta, False))
+        alto_texto = alto_disp * (0.22 if datos.get("puntos") else 0.3)
+        bloques.append(texto_bloque("texto", p["texto"], base * 0.036, base * 0.026, 1.4, alto_texto, tinta, False))
+
+    if datos.get("puntos"):
+        bloques += _puntos(lz, datos["puntos"], ancho, base, sep)
 
     if plantilla == "cierre":
         sitio = lz.marca.datos["sitio_web"].removeprefix("https://")
@@ -285,6 +301,26 @@ def _bloques(lz, datos, ancho, alto_disp, base):
         tam = round(base * 0.032)
         bloques.append((tam * 1.9 + sep, lambda x, y: lz.pildora(
             x, y + sep * 0.5, datos["cta"], tam, relleno=lz.c["boton"], tinta=lz.c["texto_boton"], peso="bold")))
+    return bloques
+
+
+def _puntos(lz, puntos, ancho, base, sep):
+    """Lista con viñetas cuadradas del color de acento; el texto entre *asteriscos* se resalta."""
+    tam = round(base * 0.032)
+    fuente = lz.marca.fuente(lz.est["pesos"]["texto"], tam)
+    lado, sangria, inter = tam * 0.42, tam * 1.3, 1.35
+    bloques = []
+    for punto in puntos:
+        lineas = partir(tokens(punto), fuente, ancho - sangria)
+        alto = len(lineas) * tam * inter + tam * 0.35
+
+        def dibujar(x, y, lineas=lineas):
+            cy = y + tam * 0.55
+            lz.d.rounded_rectangle((x, cy - lado / 2, x + lado, cy + lado / 2), radius=lado * 0.2,
+                                   fill=lz.c["acento"])
+            lz.parrafo(x + sangria, y, lineas, fuente, tam, inter, lz.c["texto"])
+        bloques.append((alto, dibujar))
+    bloques.append((sep * 0.5, lambda x, y: None))
     return bloques
 
 
