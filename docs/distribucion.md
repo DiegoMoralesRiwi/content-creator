@@ -1,5 +1,7 @@
 # Distribución: límites y cómo compartir
 
+> **Desde el 2026-12-17 solo se distribuye por ChatGPT**, con un complemento por marca y función (ver `CLAUDE.md`). Las secciones de Claude quedan como referencia histórica.
+
 Investigado el 2026-11-25. Verificar en la documentación oficial antes de depender de un dato, porque cambian.
 
 ## Límites
@@ -11,7 +13,7 @@ Investigado el 2026-11-25. Verificar en la documentación oficial antes de depen
 | Descripción (frontmatter) | Máx. 1.024 caracteres; Claude.ai reportadamente limita a 200 | — |
 | Nombre de carpeta | Debe coincidir con `name` del SKILL.md | — |
 
-**Consecuencia:** el límite de Claude (30 MB) es el que manda. Cada Skill lleva los recursos de las tres marcas, así que hay que optimizar imágenes (PNG/JPG comprimidos, resolución justa), incluir solo los pesos tipográficos necesarios y evitar plantillas con imágenes pesadas. `tools/build_skills.py` falla si una Skill supera 30 MB sin comprimir.
+**Consecuencia (actualizada):** con solo ChatGPT manda su límite de 780 MB por zip; `tools/build_complementos.py` falla por encima de 700 MB. Cada complemento lleva solo los recursos de su marca. Aun así conviene optimizar imágenes y fuentes.
 
 ## Cómo compartir con el workspace
 

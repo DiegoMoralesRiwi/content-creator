@@ -1,11 +1,13 @@
 # Brand Studio
 
-Herramienta corporativa para que los equipos comerciales y de mercadeo de **Riwi**, **Blackbird LATAM** y **Blackbird USA** generen presentaciones, propuestas y contenido para redes desde ChatGPT o Claude, respetando la identidad de cada marca.
+Herramienta corporativa para que los equipos comerciales y de mercadeo de **Riwi**, **Blackbird LATAM** y **Blackbird USA** generen contenido para redes y material comercial desde **ChatGPT**, respetando la identidad de cada marca.
 
-Se distribuye como dos Skills instalables:
+Se distribuye como complementos de ChatGPT, uno por marca y función:
 
-- **Presentation Studio** — PPTX, DOCX, PDF.
-- **Content Studio** — PNG, JPG, SVG.
+- **Riwi Contenido** y **Blackbird Contenido**: posts, carruseles, historias y banners en PNG o JPG.
+- **Riwi Presentaciones** y **Blackbird Presentaciones** (pendientes): PPTX, DOCX y PDF.
+
+Empaquetar: `.venv/Scripts/python tools/build_complementos.py` → `dist/chatgpt/`.
 
 Plan completo: [docs/plan-de-trabajo.md](docs/plan-de-trabajo.md).
 

@@ -34,13 +34,8 @@ def test_recursos(tmp_path):
     assert (tmp_path / "brand_studio_recursos.png").exists()
 
 
-def test_build_dos_formatos():
-    correr(RAIZ / "tools" / "build_skills.py", "brand-studio-test")
-    with zipfile.ZipFile(RAIZ / "dist" / "claude" / "brand-studio-test.skill") as z:
-        nombres = z.namelist()
-        assert "brand-studio-test/SKILL.md" in nombres
-        assert "brand-studio-test/fonts/Vera.ttf" in nombres
-        assert not any(n.endswith("chatgpt.json") for n in nombres)
+def test_build_complemento_prueba():
+    correr(RAIZ / "tools" / "build_complementos.py", "brand-studio-test")
     with zipfile.ZipFile(RAIZ / "dist" / "chatgpt" / "brand-studio-test.zip") as z:
         nombres = z.namelist()
         assert "plugin.json" in nombres and ".codex-plugin/plugin.json" in nombres
@@ -48,4 +43,3 @@ def test_build_dos_formatos():
         assert "skills/brand-studio-test/assets/plantilla_prueba.pptx" in nombres
         codex = json.loads(z.read(".codex-plugin/plugin.json"))
         assert codex["name"] == "brand-studio-test" and codex["skills"] == "./skills"
-

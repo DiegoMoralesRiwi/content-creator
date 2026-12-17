@@ -86,21 +86,25 @@ Especificación detallada: `docs/fase2-recursos-requeridos.md`. Los originales s
 - [ ] Plantillas de diseño aprobadas por marca (hay versiones propias basadas en los manuales; falta la aprobación de mercadeo)
 - [ ] Soporte de fotografías de fondo (cuando haya banco de imágenes)
 
-## Fase 6 — Skills
+## Fase 6 — Complementos de ChatGPT
 
-- [ ] Escribir `skills/presentation-studio/SKILL.md` (flujo conversacional, datos a pedir, selección de marca)
-- [x] Escribir `skills/content-studio/SKILL.md` (0.4.0)
-- [x] Script de build que arme cada Skill autocontenida en `dist/` (copia `engines/content`, `brands` y `knowledge` en content-studio; sin originales ni PDF)
-- [ ] Probar content-studio de punta a punta en Claude
-- [ ] Probar presentation-studio de punta a punta en Claude
-- [ ] Probar content-studio de punta a punta en ChatGPT
-- [ ] Probar presentation-studio de punta a punta en ChatGPT
+Decisión 2026-12-17: **solo ChatGPT** (se deja Claude) y **un complemento por marca y función**.
+
+- [x] content-studio 0.4.0 probado en Claude y ChatGPT: piezas generadas correctamente
+- [x] Reestructurar el empaquetado: `tools/complementos.json` + `tools/build_complementos.py`, solo `dist/chatgpt/`
+- [x] Skill de contenido como plantilla por marca (`skills/contenido/`)
+- [x] Complementos `riwi-contenido` y `blackbird-contenido` (0.5.0), cada uno solo con sus recursos
+- [ ] Probar `riwi-contenido` y `blackbird-contenido` en ChatGPT (chat y modo agente)
+- [ ] Desinstalar el complemento anterior `content-studio` en ChatGPT
+- [ ] Agregar formato flyer al motor de contenido
+- [ ] Complementos `riwi-presentaciones` y `blackbird-presentaciones` (flujo conversacional, datos a pedir)
+- [ ] Probar los complementos de presentaciones en ChatGPT
 
 ## Fase 7 — Automatización y versiones
 
 - [ ] GitHub Action para correr las pruebas
 - [ ] GitHub Action para empaquetar los zip y publicar un release por versión
-- [ ] Definir la política de versiones (`VERSION`, changelog)
+- [ ] Definir la política de versiones (versión por complemento en `tools/complementos.json`, changelog)
 
 ## Fase 8 — Despliegue y adopción
 

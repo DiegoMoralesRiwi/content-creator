@@ -20,13 +20,13 @@ import marca as marcas  # noqa: E402
 from render import lamina  # noqa: E402
 from validacion import validar  # noqa: E402
 
-SALIDAS = (Path("/mnt/user-data/outputs"), Path("/mnt/data"))
+SALIDAS = (Path("/mnt/data"), Path("/mnt/user-data/outputs"))
 
 
 def carpeta_marcas() -> Path:
-    # Skill empaquetada: scripts/ junto a brands/. Repositorio: engines/content/ -> ../../brands.
+    # Complemento: scripts/ junto a brands/. Repositorio: engines/content/ -> ../../brands.
     for candidata in (AQUI.parent / "brands", AQUI.parent.parent / "brands"):
-        if (candidata / "riwi" / "brand.json").exists():
+        if any(candidata.glob("*/brand.json")):
             return candidata
     raise SystemExit("No se encontró la carpeta brands/.")
 
@@ -40,6 +40,10 @@ def carpeta_salida() -> Path:
 
 def generar(pedido: dict, salida: Path, raiz_marcas: Path) -> list:
     errores = validar(pedido)
+    if not errores and not (Path(raiz_marcas) / pedido["marca"] / "brand.json").exists():
+        incluidas = sorted(p.parent.name for p in Path(raiz_marcas).glob("*/brand.json"))
+        errores = [f"Este complemento no incluye la marca «{pedido['marca']}». Marcas disponibles: "
+                   f"{', '.join(incluidas)}."]
     if errores:
         raise ValueError(errores)
     m = marcas.cargar(str(raiz_marcas), pedido["marca"])
@@ -62,6 +66,8 @@ def generar(pedido: dict, salida: Path, raiz_marcas: Path) -> list:
 
 
 def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")  # mensajes con tildes y comillas «»
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--entrada", required=True, help="Archivo JSON del pedido, o - para leer de stdin")
     ap.add_argument("--salida", help="Carpeta de salida")

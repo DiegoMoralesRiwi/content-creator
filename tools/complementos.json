@@ -1,0 +1,36 @@
+{
+  "_doc": "Un complemento de ChatGPT por marca y función. 'skill' es la carpeta de skills/ que se usa como base; 'marcas' son las carpetas de brands/ que se incluyen; 'tono' los archivos de knowledge/tone-of-voice/. Subir 'version' antes de cada entrega con cambios.",
+  "riwi-contenido": {
+    "version": "0.5.0",
+    "skill": "contenido",
+    "marcas": ["riwi"],
+    "tono": ["riwi.md"],
+    "displayName": "Riwi Contenido",
+    "shortDescription": "Piezas de redes de Riwi",
+    "description": "Crea posts, carruseles, historias, banners de LinkedIn y su copy con la identidad oficial de Riwi.",
+    "defaultPrompt": "Crea un post para Instagram de Riwi",
+    "category": "Other"
+  },
+  "blackbird-contenido": {
+    "version": "0.5.0",
+    "skill": "contenido",
+    "marcas": ["blackbird-latam", "blackbird-usa"],
+    "tono": ["blackbird.md"],
+    "displayName": "Blackbird Contenido",
+    "shortDescription": "Piezas de redes de Blackbird Labs",
+    "description": "Crea posts, carruseles, historias, banners de LinkedIn y su copy con la identidad oficial de Blackbird Labs powered by Riwi, en español (LATAM) o inglés (USA).",
+    "defaultPrompt": "Crea un post para LinkedIn de Blackbird LATAM",
+    "category": "Other"
+  },
+  "brand-studio-test": {
+    "version": "0.3.1",
+    "skill": "brand-studio-test",
+    "marcas": [],
+    "tono": [],
+    "displayName": "Brand Studio Test",
+    "shortDescription": "Diagnostico de Brand Studio",
+    "description": "Prueba tecnica del entorno de ejecucion de Brand Studio: diagnostico, recursos empaquetados y presentacion PPTX de prueba.",
+    "defaultPrompt": "Probar Brand Studio",
+    "category": "Other"
+  }
+}
